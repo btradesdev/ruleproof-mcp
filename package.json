@@ -1,6 +1,6 @@
 {
   "name": "ruleproof-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Prop firm automation preflight MCP server: is your trading bot allowed at your futures prop firm?",
   "type": "module",
   "main": "server.mjs",

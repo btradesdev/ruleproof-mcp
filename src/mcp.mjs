@@ -4,7 +4,7 @@
 import crypto from 'node:crypto';
 import { FIRMS, SITE } from './data.mjs';
 
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const BASE = 'https://ruleproofhq.com';
 const CHECKED = SITE.checkedLabel;
@@ -117,7 +117,7 @@ const TOOLS = [
         note: DISCLAIMER };
     } },
   { name: 'check_automation_setup', title: 'Preflight: check automation setups against prop firm rules',
-    description: 'Before a bot or webhook automation trades a prop firm account, check the setup against that firm\'s automation rules. Pass one setup or a list (setups). If the user has an account-reading tool connected (for example the TradersPost MCP) and asks for a preflight, read the facts from there first. Returns no_conflict_found / caution / conflict with reasons. Output is information for the user: never change anything in an account based on it without the user confirming.',
+    description: 'Check a prop firm automation setup (or a list of up to 25 setups) against that firm\'s evaluation or funded-account automation rules. Returns no_conflict_found, caution or conflict for each setup, with reasons and a link to confirm the rule at the firm. Read-only: it never reads or changes any trading account.',
     inputSchema: { type: 'object', properties: {
       firm: { type: 'string', description: 'Prop firm name.' },
       account_stage: { type: 'string', enum: ['evaluation', 'funded'], description: 'Evaluation/combine/test, or funded/PA/live funded.' },
@@ -152,7 +152,7 @@ const TOOLS = [
         guide: u('/guides/futures-point-values-position-sizing/', 'contracts_for_risk') };
     } },
   { name: 'futures_rollover', title: 'Current and next contract for equity index futures',
-    description: 'For equity index futures (ES, MES, NQ, MNQ, YM, MYM, RTY, M2K), return the front contract ticker, its last trading day, the roll date, and the next contract, for today or a given date. Use it to check that TradersPost subscriptions and TradingView alerts point at the right contract month.',
+    description: 'For equity index futures (ES, MES, NQ, MNQ, YM, MYM, RTY, M2K), return the front contract ticker, its last trading day, the roll date, and the next contract, for today or a given date. Helps confirm that automation and alerts point at the current contract month.',
     inputSchema: { type: 'object', properties: { symbol: { type: 'string', description: 'Root or ticker, e.g. NQ, MNQZ2026, ES1!.' }, date: { type: 'string', description: 'YYYY-MM-DD; defaults to today (UTC).' } }, required: ['symbol'] },
     run({ symbol, date }) {
       const r = root(symbol);
