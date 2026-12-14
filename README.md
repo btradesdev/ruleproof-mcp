@@ -2,7 +2,7 @@
 
 **Is your trading bot allowed at your prop firm?** Ask your AI before it trades.
 
-RuleProof is a free, read-only [MCP](https://modelcontextprotocol.io) server for futures prop traders. Connect it to Claude, ChatGPT or Cursor. Your assistant can then check an automated setup against firm rules (Topstep, Tradeify, Lucid Trading, MyFundedFutures, Apex Trader Funding, Take Profit Trader), find the firms that fit a strategy, show what you need to automate one, and handle sizing and rollover math.
+RuleProof is a free, read-only [MCP](https://modelcontextprotocol.io) server for futures prop traders. Connect it to Claude, ChatGPT or Cursor. Your assistant can then check an automated setup against the rules of 14 futures prop firms (Topstep, Tradeify, Lucid Trading, MyFundedFutures, Apex Trader Funding, Take Profit Trader, FundedNext Futures, Bulenox, Elite Trader Funding, Earn2Trade, TradeDay, Alpha Futures, Top One Futures, Phidias), see recent rule changes, find the firms that fit a strategy, show what you need to automate one, and handle sizing and rollover math.
 
 - **Server URL:** `https://ruleproofhq.com/mcp` (Streamable HTTP, no auth)
 - **Setup guide:** https://ruleproofhq.com/mcp-server/
@@ -32,6 +32,7 @@ claude mcp add --transport http ruleproof https://ruleproofhq.com/mcp
 | `futures_rollover` | Front and next contract, roll date and last trading day for ES, MES, NQ, MNQ, YM, MYM, RTY, M2K. |
 | `contracts_for_risk` | How many contracts fit a dollar risk for a given stop (12 contracts incl. micros, CL, GC). |
 | `consistency_check` | Does my best day pass a consistency rule, and how much more profit do I need? |
+| `rule_changes` | What prop firm rules changed recently? (dated log, filter by firm or date) |
 
 **Prompts:** `prop_firm_preflight` (pairs with an account-reading MCP such as the [TradersPost MCP](https://ruleproofhq.com/guides/connect-claude-chatgpt-to-traderspost/) to check every live subscription), `size_from_daily_loss_limit`.
 
