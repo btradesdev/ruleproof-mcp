@@ -3,7 +3,7 @@
   "name": "com.ruleproofhq/ruleproof",
   "title": "RuleProof: Prop Firm Automation Preflight",
   "description": "Is your trading bot allowed at your prop firm? Automation preflight, firm finder, rollover, sizing.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://ruleproofhq.com/mcp-server/",
   "repository": { "url": "https://github.com/btradesdev/ruleproof-mcp", "source": "github" },
   "remotes": [ { "type": "streamable-http", "url": "https://ruleproofhq.com/mcp" } ]
