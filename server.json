@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.btradesdev/ruleproof-mcp",
   "title": "RuleProof: Prop Firm Automation Preflight",
-  "description": "Is your trading bot allowed at your futures prop firm? Preflight checks, firm finder, rollover dates, sizing.",
+  "description": "Is your trading bot allowed at your prop firm? Automation preflight, firm finder, rollover, sizing.",
   "version": "1.1.0",
   "websiteUrl": "https://ruleproofhq.com/mcp-server/",
   "repository": { "url": "https://github.com/btradesdev/ruleproof-mcp", "source": "github" },
