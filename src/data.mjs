@@ -19,7 +19,7 @@ export const LINKS = {
   traderspost: 'https://traderspost.io/?via=RuleProof',
   apex: 'https://apextraderfunding.com/member/aff/go/btrades?c=RQPEMDQA',
   apexCode: 'RQPEMDQA',
-  tradingview: 'https://www.tradingview.com/pricing?aff_id=1177271',
+  tradingview: 'https://www.tradingview.com/?aff_id=1177271',
   pitmate: 'https://pitmate.io/?utm_source=ruleproof',
   trendspider: 'https://trendspider.com?_go=ruleproof',
 };
