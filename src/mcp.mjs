@@ -244,7 +244,7 @@ export function handleRpc(msg) {
         serverInfo: { name: 'ruleproof', title: 'RuleProof: Prop Firm Automation Preflight', version: VERSION, websiteUrl: BASE + '/mcp-server/' }, instructions: INSTRUCTIONS });
     }
     case 'ping': return ok({});
-    case 'tools/list': return ok({ tools: TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema, annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true } })) });
+    case 'tools/list': return ok({ tools: TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema, annotations: { title, readOnlyHint: true, openWorldHint: false, idempotentHint: true } })) });
     case 'tools/call': {
       const t = TOOLS.find(t => t.name === params.name);
       if (!t) return err(-32602, `Unknown tool: ${params.name}`);
